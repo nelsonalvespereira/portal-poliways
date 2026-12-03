@@ -7,6 +7,7 @@ import { buscarQuestoesDoSimulado } from '../hooks/useSimulados';
 import QuestaoPreviewCard from '../components/QuestaoPreviewCard';
 
 import { useAvisos } from '../components/Avisos';
+import { textoSimples } from '../lib/formulas';
 const DIFICULDADE_STYLE = {
   facil: 'bg-emerald-50 text-emerald-700',
   medio: 'bg-amber-50 text-amber-700',
@@ -173,7 +174,7 @@ export default function AdminSimuladosQuestoes() {
                             className="hover:bg-slate-50/60 transition-colors cursor-pointer"
                           >
                             <td className="px-6 py-3.5 max-w-xs">
-                              <p className="text-sm font-medium text-slate-700 truncate">{q.enunciado}</p>
+                              <p className="text-sm font-medium text-slate-700 truncate">{textoSimples(q.enunciado)}</p>
                             </td>
                             <td className="px-6 py-3.5 whitespace-nowrap">
                               <span className="text-sm font-medium text-slate-600">{q.assunto}</span>

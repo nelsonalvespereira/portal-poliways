@@ -3,6 +3,7 @@ import { AlertCircle, Loader2, X, ChevronRight, CheckCircle2 } from 'lucide-reac
 import Sidebar from './Sidebar';
 import { useCadernoErros } from '../hooks/useCadernoErros';
 import QuestaoPreviewCard from '../components/QuestaoPreviewCard';
+import { textoSimples } from '../lib/formulas';
 
 const DIFICULDADE_STYLE = {
   facil: 'bg-emerald-50 text-emerald-700',
@@ -99,7 +100,7 @@ export default function CadernoErros() {
                       {DIFICULDADE_LABEL[q.dificuldade] || q.dificuldade}
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-slate-700 truncate">{q.enunciado}</p>
+                  <p className="text-sm font-medium text-slate-700 truncate">{textoSimples(q.enunciado)}</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">

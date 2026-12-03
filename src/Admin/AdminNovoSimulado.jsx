@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabaseClient';
 import { Save, ClipboardList, ArrowLeft, Loader2, CheckCircle2, Search, GripVertical, X } from 'lucide-react';
 
 import { useAvisos } from '../components/Avisos';
+import { textoSimples } from '../lib/formulas';
 const DIFICULDADE_STYLE = {
   facil: 'bg-emerald-50 text-emerald-700',
   medio: 'bg-amber-50 text-amber-700',
@@ -213,7 +214,7 @@ export default function AdminNovoSimulado() {
                         className="w-4 h-4 mt-0.5 rounded border-slate-300 text-brand-orange focus:ring-brand-orange shrink-0"
                       />
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-slate-700 truncate">{q.enunciado}</p>
+                        <p className="text-sm font-medium text-slate-700 truncate">{textoSimples(q.enunciado)}</p>
                         <div className="flex items-center gap-2 mt-1">
                           <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">{q.assunto}</span>
                           <span className={`text-xs font-bold px-2 py-0.5 rounded-md ${DIFICULDADE_STYLE[q.dificuldade]}`}>
@@ -245,7 +246,7 @@ export default function AdminNovoSimulado() {
                       <span className="w-6 h-6 rounded-lg bg-brand-orange text-white font-black text-xs flex items-center justify-center shrink-0">
                         {index + 1}
                       </span>
-                      <p className="text-sm font-medium text-slate-700 truncate flex-1">{q.enunciado}</p>
+                      <p className="text-sm font-medium text-slate-700 truncate flex-1">{textoSimples(q.enunciado)}</p>
                       <button
                         type="button"
                         onClick={() => removerSelecionada(q.id)}

@@ -7,9 +7,10 @@ import { supabase } from '../lib/supabaseClient';
 import { useAvisos } from '../components/Avisos';
 import SeloNivel from '../components/SeloNivel';
 import { TURMAS } from '../config/cliente';
+import { textoSimples } from '../lib/formulas';
 
 const ordemTurma = (slug) => { const i = TURMAS.findIndex((t) => t.id === slug); return i === -1 ? 99 : i; };
-const resumo = (q) => (q.enunciado || '').replace(/\s+/g, ' ').slice(0, 110);
+const resumo = (q) => textoSimples(q.enunciado).slice(0, 110);
 
 // Questões de uma lista: reordenar, tirar e adicionar do banco da turma.
 function EditorQuestoesDaLista({ lista, turmaId, onMudou }) {

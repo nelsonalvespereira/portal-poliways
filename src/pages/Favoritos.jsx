@@ -6,6 +6,7 @@ import QuestaoPreviewCard from '../components/QuestaoPreviewCard';
 import { obterGabarito } from '../hooks/useQuestoes';
 
 import { useAvisos } from '../components/Avisos';
+import { textoSimples } from '../lib/formulas';
 const DIFICULDADE_STYLE = {
   facil: 'bg-emerald-50 text-emerald-700',
   medio: 'bg-amber-50 text-amber-700',
@@ -99,7 +100,7 @@ export default function Favoritos() {
                       {DIFICULDADE_LABEL[q.dificuldade] || q.dificuldade}
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-slate-700 truncate">{q.enunciado}</p>
+                  <p className="text-sm font-medium text-slate-700 truncate">{textoSimples(q.enunciado)}</p>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <button
