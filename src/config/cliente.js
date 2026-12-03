@@ -8,7 +8,8 @@ export const CLIENTE = {
   nome: 'POLIWAYS',
   nomeCompleto: 'POLIWAYS Knowledge Center',
   complemento: 'KNOWLEDGE CENTER',
-  cidade: 'Palmas (TO)',
+  // Sem cidade: o curso é nacional. Linha curta que aparece na capa e no login.
+  chamada: 'Física · Matemática',
   professor: 'Prof. Paulo Prado',
   professorCurto: 'Paulo',
   logo,

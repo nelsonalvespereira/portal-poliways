@@ -87,7 +87,7 @@ export default function LandingPage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-10 py-16 md:py-24 grid md:grid-cols-[1fr_auto] gap-12 items-center">
             <motion.div initial="hidden" animate="visible" variants={surgir}>
               <p className="text-white/80 font-semibold text-sm tracking-widest uppercase mb-5">
-                {CLIENTE.cidade} · Física · Matemática
+                {CLIENTE.chamada}
               </p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-black leading-[1.05] tracking-tight mb-6">
                 Sua vaga nas carreiras de alta demanda começa com um diagnóstico.

@@ -310,7 +310,7 @@ export default function Login() {
         <div className="h-1.5 bg-brand-yellow" />
         <div className="px-16 py-6 flex items-center justify-between text-white">
           <span className="font-black tracking-wide">{CLIENTE.nomeCompleto.toUpperCase()}</span>
-          <span className="text-xs text-white/60 italic">{CLIENTE.cidade}</span>
+          <span className="text-xs text-white/60 italic">{CLIENTE.chamada}</span>
         </div>
       </div>
 

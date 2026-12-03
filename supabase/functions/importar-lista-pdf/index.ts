@@ -156,7 +156,7 @@ serve(async (req) => {
       conteudo.push({ type: 'text', text: `Página ${p.numero} — ${p.extrair ? 'PÁGINA PARA EXTRAIR' : 'SÓ CONTEXTO (não extraia questões que começam aqui)'}:` });
       conteudo.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: p.imagem } });
     }
-    conteudo.push({ type: 'text', text: 'Registre as questões dessas páginas com a ferramenta registrar_questoes.' });
+    conteudo.push({ type: 'text', text: 'Registre as questões dessas páginas chamando a ferramenta registrar_questoes uma única vez, com todas as questões. Não escreva nada além da chamada da ferramenta.' });
 
     const resposta = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -167,10 +167,11 @@ serve(async (req) => {
       },
       body: JSON.stringify({
         model: modelo,
-        max_tokens: 16000,
+        max_tokens: 24000,
         system: INSTRUCOES,
         tools: [ferramenta],
-        tool_choice: { type: 'tool', name: 'registrar_questoes' },
+        // Os modelos novos não aceitam forçar a ferramenta; pedimos no texto e deixamos "auto".
+        tool_choice: { type: 'auto' },
         messages: [{ role: 'user', content: conteudo }],
       }),
     });
@@ -182,10 +183,22 @@ serve(async (req) => {
     }
 
     const uso = corpo.usage || {};
-    const bloco = (corpo.content || []).find((c: { type: string }) => c.type === 'tool_use');
-    if (!bloco) return json({ error: 'A IA não devolveu as questões. Tente de novo.' }, 502);
+    const blocos = corpo.content || [];
+    const bloco = blocos.find((c: { type: string }) => c.type === 'tool_use');
+    let dados = bloco?.input;
+    if (!dados) {
+      // Plano B: a IA respondeu em texto com o JSON.
+      const texto = blocos.filter((c: { type: string }) => c.type === 'text').map((c: { text: string }) => c.text).join('\n');
+      const ini = texto.indexOf('{');
+      const fim = texto.lastIndexOf('}');
+      try { if (ini !== -1 && fim > ini) dados = JSON.parse(texto.slice(ini, fim + 1)); } catch { /* sem JSON */ }
+    }
+    if (!dados || !Array.isArray(dados.questoes)) {
+      const motivo = corpo.stop_reason === 'max_tokens' ? ' (resposta longa demais)' : '';
+      return json({ error: `A IA não devolveu as questões${motivo}. Tente de novo.` }, 502);
+    }
 
-    return json({ ...bloco.input, uso: { entrada: uso.input_tokens || 0, saida: uso.output_tokens || 0 }, modelo, cortado: corpo.stop_reason === 'max_tokens' });
+    return json({ ...dados, uso: { entrada: uso.input_tokens || 0, saida: uso.output_tokens || 0 }, modelo, cortado: corpo.stop_reason === 'max_tokens' });
   } catch (e) {
     return json({ error: e instanceof Error ? e.message : String(e) }, 500);
   }
